@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Undertow</title>
+<meta name="claude:search" content="Undertow is a 74-second animated short film drawn live in three.js. A courier on a small red boat steals the lamp of a giant anglerfish and is chased across a drowned world while the picture jumps between cut paper, woodblock print, halftone comic, sonar wireframe and ink wash. Press play for a synthesised score; scrub, pause or go full screen.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="importmap">{"imports":{"three":"./vendor/three.min.js"}}</script>
+<style>
+@font-face{font-family:Bangers;src:url(fonts/bangers.woff2)}
+@font-face{font-family:"Dela Gothic One";src:url(fonts/dela.woff2)}
+:root{--ink:#071430;--paper:#f3e6c8;--red:#e8432e}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.4 system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;display:grid;place-items:center}
+canvas{display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;min-width:44px;padding:0 12px}
+:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+#intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:24px 16px max(5vh,28px);text-align:center}
+#go{background:var(--red);color:#fff8e6;font:20px/1 "Dela Gothic One",system-ui,sans-serif;padding:0 28px;min-height:58px;border-radius:3px;box-shadow:5px 5px 0 var(--ink)}
+#go:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+#go[disabled]{background:var(--ink);cursor:default;transform:none}
+#mute0{text-decoration:underline;text-underline-offset:4px}
+#intro p{margin:0;font-size:14px}
+#intro .t{background:var(--ink);padding:0 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:4px;padding:28px 10px 6px;background:linear-gradient(#07143000,#071430cc);transition:opacity .3s}
+#bar svg{width:22px;height:22px;fill:currentColor;display:block;margin:auto}
+#seek{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--red);cursor:pointer}
+.idle #bar{opacity:0}.idle{cursor:none}.idle #bar:focus-within{opacity:1}
+[hidden]{display:none!important}
+#err{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" aria-label="Undertow, an animated short film"></canvas></div>
+<div id="intro">
+  <button id="go" disabled>Inking frames 0%</button>
+  <div class="t"><button id="mute0" hidden>Play without sound</button><p>Fast cuts and brief flashes</p></div>
+</div>
+<div id="bar" hidden>
+  <button id="pp" aria-label="Pause"><svg viewBox="0 0 24 24"><path id="ppi" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+  <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in film">
+  <button id="snd" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9z"/><path id="sndi" d="M15 8.5a5 5 0 0 1 0 7M17.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <button id="fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button>
+</div>
+<div id="err" hidden>This film is drawn live with WebGL 2, which this browser or device has turned off. Try another browser, or turn on hardware acceleration.</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
