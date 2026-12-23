@@ -1,8 +1,19 @@
 # Undertow
 
+![The courier's red boat leaps in front of the title UNDERTOW and a red sun as the beast surfaces behind](docs/title.jpg)
+
 A 74-second animated chase film drawn live in three.js: a courier steals a giant anglerfish's lamp and flees across a drowned world, while the picture jumps between cut paper, woodblock print, halftone comic, sonar wireframe and ink wash. Models, water, effects and score are all generated in code.
 
 Contains fast cuts and brief flashes.
+
+## Stills
+
+| | |
+|---|---|
+| ![A giant anglerfish asleep among cut-paper kelp, its lamp glowing](docs/abyss.jpg)<br>Cut paper: the sleeping beast | ![The small red boat racing under a huge curling wave](docs/great-wave.jpg)<br>Woodblock: the great wave |
+| ![Seen from above, the pink and black beast chases the boat between towers](docs/drowned-city.jpg)<br>Comic: the drowned city | ![The beast bursts through a tower beside the word KRAAKK!](docs/tower.jpg)<br>Comic: through the tower |
+| ![The beast as a red wireframe over green contour lines](docs/sonar.jpg)<br>Sonar: held underwater | ![The red boat on a grey ink sea in heavy rain, the beast behind](docs/storm.jpg)<br>Ink wash: the storm |
+| ![The courier holds up the lamp in front of the beast's open jaws](docs/turn.jpg)<br>Dusk: the courier stops running | ![The boat rides on the brow of the now colourful beast under a ringed moon](docs/home.jpg)<br>Night: the ride home |
 
 ## Run
 
